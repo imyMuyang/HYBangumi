@@ -10,7 +10,7 @@ export default defineConfig({
   server: {
     proxy: {
       headers: {
-        'User-Agent': 'MyBangumiApp/1.0.0 (https://github.com)'
+        'User-Agent': 'HYBangumi/1.0.0 (https://github.com/imyMuyang/HYBangumi)'
       }
     }
   }
