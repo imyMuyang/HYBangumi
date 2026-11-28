@@ -37,13 +37,12 @@ onMounted(() => {
   <div style="padding: 20px;">
     <h2>
       每日放送
-      <el-text type="info">
-        {{ date.getFullYear() }} 年 {{ date.getMonth() + 1 }} 月
-        {{ date.getDate() }} 日 {{ weeks[date.getDay()] }}
-      </el-text>
     </h2>
+    <el-text type="info"> 
+      {{ date.getFullYear() }} 年 {{ date.getMonth() + 1 }} 月
+      {{ date.getDate() }} 日 {{ weeks[date.getDay()] }}
+    </el-text>
     <el-divider />
-
     <!-- 传入数据 -->
     <DailyData :data="calendarData" />
   </div>

@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router'
 import { useRoute } from 'vue-router'
 import axios from 'axios'
 import SearchData from '../components/SearchData.vue'
+import 'element-plus/theme-chalk/display.css'
 const router = useRouter()
 const route = useRoute()
 const searchText = ref(route.query.keyword || null)
@@ -92,13 +93,24 @@ onMounted(() => {
 <template>
   <div>
     <h2>条目搜索</h2>
-    <el-row :gutter="20">
+    <el-row :gutter="20" class="hidden-xs-only">
       <el-col :span="12"><el-input v-model="searchText" size="large" placeholder="请输入条目名称" @keydown.enter="search(page)"
           :prefix-icon="Search"></el-input></el-col>
       <el-col :span="6"> <el-select v-model="type" placeholder="类型" size="large">
           <el-option v-for="item in searchOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select></el-col>
       <el-col :span="6"> <el-button type="primary" size="large" @click="search(page)">搜索</el-button></el-col>
+    </el-row>
+    <el-row :gutter="20" class="hidden-sm-and-up">
+      <el-col :span="24"><el-input v-model="searchText" size="large" placeholder="请输入条目名称" @keydown.enter="search(page)"
+          :prefix-icon="Search"></el-input></el-col>
+    </el-row>
+    <el-divider class="hidden-sm-and-up"></el-divider>
+    <el-row :gutter="20" class="hidden-sm-and-up">
+      <el-col :span="12"> <el-select v-model="type" placeholder="类型" size="large">
+          <el-option v-for="item in searchOptions" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select></el-col>
+      <el-col :span="12"> <el-button type="primary" size="large" @click="search(page)">搜索</el-button></el-col>
     </el-row>
   </div>
   <div>
@@ -124,4 +136,8 @@ onMounted(() => {
   </div>
 </template>
 
-<style></style>
+<style>
+  .SearchData{
+    margin-top: 20px;
+  }
+</style>

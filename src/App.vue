@@ -1,7 +1,10 @@
 <script setup>
-import { useRoute,useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { ref } from 'vue'
+import 'element-plus/theme-chalk/display.css'
 const route = useRoute()
 const router = useRouter()
+const drawerVisible = ref(false)
 </script>
 
 <template>
@@ -9,22 +12,31 @@ const router = useRouter()
     <el-header class="app-header">
       <div class="header-content">
         <div class="logo" @click="router.push('/')">HYBangumi</div>
-        <el-menu
-          :default-active="route.path"
-          mode="horizontal"
-          router
-          :ellipsis="false"
-          class="nav-menu"
-        >
-          <el-menu-item index="/">
-            <el-icon><Calendar /></el-icon>
+        <el-menu :default-active="route.path" mode="horizontal" router :ellipsis="false" class="nav-menu">
+          <el-menu-item index="/" class="hidden-xs-only">
+            <el-icon>
+              <Calendar />
+            </el-icon>
             <span>每日放送</span>
           </el-menu-item>
-          <el-menu-item index="/search">
-            <el-icon><Search /></el-icon>
+          <el-menu-item index="/search" class="hidden-xs-only">
+            <el-icon>
+              <Search />
+            </el-icon>
             <span>条目搜索</span>
           </el-menu-item>
+          <el-menu-item class="hidden-sm-and-up" @click="drawerVisible = true">
+            <el-icon>
+              <Menu />
+            </el-icon>
+          </el-menu-item>
         </el-menu>
+        <el-drawer v-model="drawerVisible" direction="ltr" size="200px" :with-header="false" class="hidden-sm-and-up">
+          <el-menu :default-active="route.path" router @select="drawerVisible = false">
+            <el-menu-item index="/">每日放送</el-menu-item>
+            <el-menu-item index="/search">条目搜索</el-menu-item>
+          </el-menu>
+        </el-drawer>
       </div>
     </el-header>
     <el-main class="app-main">
