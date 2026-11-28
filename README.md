@@ -4,6 +4,8 @@ HYBangumi 是基于 Bangumi API 开发的 Vue 3 SPA 应用，用于查看每日�
 
 注：所有请求都在客户端发出，因此为了正常访问网站，使用者或需特定的网络环境以连接到 Bangumi API。
 
+你可以在 [Netlify](https://hybangumi.netlify.app/) 上访问该应用。
+
 ## 当前实现功能
 
 - 查看每日放送，可以点击卡片进入条目详情
